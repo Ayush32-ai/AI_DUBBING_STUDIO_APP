@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+aiohttp
+tenacity
+redis
+sqlalchemy
+psycopg2-binary
+openai-whisper
+elevenlabs
+google-generativeai
+python-dotenv
