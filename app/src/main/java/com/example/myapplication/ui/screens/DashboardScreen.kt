@@ -112,12 +112,21 @@ fun DashboardScreen(
                 when (val state = uiState) {
                     is DubbingUiState.Error -> {
                         Surface(color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                text = "Error: ${state.message}",
+                            Row(
                                 modifier = Modifier.padding(8.dp),
-                                color = MaterialTheme.colorScheme.onErrorContainer,
-                                fontSize = 12.sp
-                            )
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = "Error: ${state.message}",
+                                    modifier = Modifier.weight(1f),
+                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                    fontSize = 12.sp
+                                )
+                                TextButton(onClick = { viewModel.fetchJobs() }) {
+                                    Text("Retry", color = MaterialTheme.colorScheme.error)
+                                }
+                            }
                         }
                     }
                     is DubbingUiState.Loading -> {
